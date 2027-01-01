@@ -99,7 +99,23 @@ Press **`/`** from any view to search the entire scanned tree (not just the curr
 
 ## Installation Guide
 
-### Option 1: Prebuilt static binary (recommended — any Linux distro)
+### Quick install (one command — any Linux x86_64 distro)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Hir0nim/dskra/main/install.sh | sh
+```
+
+Downloads the latest static `musl` binary, verifies its SHA-256 checksum, installs it to `/usr/local/bin/dskra` (so both `dskra` and `sudo dskra` work), and cleans up temporary files automatically.
+
+**No `sudo`?** Install to `~/.local/bin` instead:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Hir0nim/dskra/main/install.sh | DSKRA_INSTALL_DIR="$HOME/.local/bin" sh
+```
+
+---
+
+### Option 1: Manual prebuilt static binary (any Linux distro)
 
 The release archive contains a statically linked `x86_64-unknown-linux-musl` binary (~1.2 MB stripped) that works on old and new distros alike without `GLIBC` version errors.
 
