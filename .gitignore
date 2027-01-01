@@ -1,0 +1,4 @@
+/target
+dskra-snapshot-*.json
+*.swp
+.DS_Store
