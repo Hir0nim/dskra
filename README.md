@@ -113,7 +113,15 @@ Without `sudo` (installs to `~/.local/bin`):
 curl -fsSL https://raw.githubusercontent.com/Hir0nim/dskra/main/install.sh | DSKRA_INSTALL_DIR="$HOME/.local/bin" sh
 ```
 
-To **update**, run the same command again. To **uninstall**: `sudo rm -f /usr/local/bin/dskra`.
+To **update**, run the same command again.
+
+### Uninstall
+
+```bash
+sudo rm -f /usr/local/bin/dskra
+# Or if installed without sudo:
+rm -f ~/.local/bin/dskra
+```
 
 ### Build from source
 
