@@ -97,129 +97,32 @@ Press **`/`** from any view to search the entire scanned tree (not just the curr
 
 ---
 
-## Installation Guide
+## Installation
 
-### Quick install (one command — any Linux x86_64 distro)
+### One command (any Linux x86_64 distro)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Hir0nim/dskra/main/install.sh | sh
 ```
 
-Downloads the latest static `musl` binary, verifies its SHA-256 checksum, installs it to `/usr/local/bin/dskra` (so both `dskra` and `sudo dskra` work), and cleans up temporary files automatically.
+Downloads the latest static `musl` binary (~1.6 MB, no `GLIBC` dependencies), verifies SHA-256, installs to `/usr/local/bin/dskra`, and cleans up automatically. Works with both `dskra` and `sudo dskra`.
 
-**No `sudo`?** Install to `~/.local/bin` instead:
+Without `sudo` (installs to `~/.local/bin`):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Hir0nim/dskra/main/install.sh | DSKRA_INSTALL_DIR="$HOME/.local/bin" sh
 ```
 
----
+To **update**, run the same command again. To **uninstall**: `sudo rm -f /usr/local/bin/dskra`.
 
-### Option 1: Manual prebuilt static binary (any Linux distro)
+### Build from source
 
-The release archive contains a statically linked `x86_64-unknown-linux-musl` binary (~1.2 MB stripped) that works on old and new distros alike without `GLIBC` version errors.
-
-1. Download the archive and checksum from **[GitHub Releases](https://github.com/Hir0nim/dskra/releases)**:
+Requires Rust (`rustc`/`cargo`) and a C compiler (`gcc` / `build-essential`):
 
 ```bash
-curl -LO https://github.com/Hir0nim/dskra/releases/latest/download/dskra-x86_64-unknown-linux-musl.tar.gz
-curl -LO https://github.com/Hir0nim/dskra/releases/latest/download/dskra-x86_64-unknown-linux-musl.tar.gz.sha256
-```
-
-2. Verify the checksum:
-
-```bash
-sha256sum -c dskra-x86_64-unknown-linux-musl.tar.gz.sha256
-```
-
-3. Extract and install:
-
-```bash
-tar -xzf dskra-x86_64-unknown-linux-musl.tar.gz
-sudo install -m 755 dskra /usr/local/bin/dskra
-```
-
-4. *(Optional)* Clean up downloaded files:
-
-```bash
-rm -f dskra dskra-x86_64-unknown-linux-musl.tar.gz dskra-x86_64-unknown-linux-musl.tar.gz.sha256 LICENSE README.md
-```
-
-**No `sudo` access?** Install into `~/.local/bin` instead (make sure `~/.local/bin` is in your `PATH`):
-
-```bash
-mkdir -p ~/.local/bin
-install -m 755 dskra ~/.local/bin/dskra
-```
-
-> **Note:** `sudo dskra` only works automatically when installed in `/usr/local/bin/dskra`, because `sudo` usually resets `PATH` to `secure_path`.
-
----
-
-### Option 2: Build from source
-
-Requires Rust (`rustc` / `cargo`) and a C compiler (used by `mimalloc`).
-
-1. Install prerequisites for your distro:
-
-```bash
-# Arch Linux
-sudo pacman -S rust gcc git
-
-# Debian / Ubuntu
-sudo apt update && sudo apt install -y cargo rustc build-essential git
-
-# Fedora
-sudo dnf install -y rust cargo gcc git
-
-# Alpine Linux
-sudo apk add rust cargo build-base git
-```
-
-*(Or install Rust on any distro via [rustup](https://rustup.rs/).)*
-
-2. Clone, build, and install:
-
-```bash
-git clone https://github.com/Hir0nim/dskra.git
-cd dskra
+git clone https://github.com/Hir0nim/dskra.git && cd dskra
 cargo build --release
 sudo install -m 755 target/release/dskra /usr/local/bin/dskra
-```
-
-3. *(Optional)* Reclaim build cache space (`target/`):
-
-```bash
-cargo clean
-```
-
----
-
-### Verify installation
-
-```bash
-which dskra
-dskra --help
-```
-
-### Update
-
-- **Prebuilt binary:** repeat Option 1 (overwrites `/usr/local/bin/dskra`).
-- **From source:**
-
-```bash
-cd dskra
-git pull
-cargo build --release
-sudo install -m 755 target/release/dskra /usr/local/bin/dskra
-```
-
-### Uninstall
-
-```bash
-sudo rm -f /usr/local/bin/dskra
-# Or if installed locally:
-rm -f ~/.local/bin/dskra
 ```
 
 ---
